@@ -5,7 +5,6 @@ import {
     ChevronDown,
     Bell,
     RefreshCw,
-    ShieldCheck,
     User as UserIcon,
     Settings,
     Users,
@@ -137,7 +136,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                     {/* Logo Pa'la Vaca */}
                     <div className={styles.brandLogo} onClick={handleBrandClick}>
                         <div className={styles.logoBadge}>
-                            <ShieldCheck size={20} strokeWidth={2.2} />
+                            <img
+                                src="/icons/logopalavakx180.png"
+                                alt="Pa'la Vaca"
+                                className={styles.logoImage}
+                            />
                         </div>
                         <span className="d-none d-sm-inline">Pa'la Vaca</span>
                     </div>

@@ -5,6 +5,7 @@ import { useFarmScope } from '../../../../../context/FarmScopeContext';
 import { useFormExitGuard } from '../../../../../context/FormExitGuardContext';
 import { queueHatoWrite, useHatoCollection } from '../../../../../services/hatoDataService';
 import useNotification from '../../../../../hooks/useNotification';
+import { createUuid } from '../../../../../utils/uuid';
 
 interface UIItemLine {
   id: string;
@@ -74,7 +75,7 @@ export const SaleForm: React.FC = () => {
     const option = options[0];
     if (!option) return;
     const newLine: UIItemLine = {
-      id: crypto.randomUUID(),
+      id: createUuid(),
       item_type: option.type,
       entity_id: option.id,
       display_name: option.label,
