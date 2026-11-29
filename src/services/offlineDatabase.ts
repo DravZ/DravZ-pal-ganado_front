@@ -100,3 +100,9 @@ export async function setActiveProfile(profile: CachedProfile): Promise<void> {
 export async function clearActiveProfile(): Promise<void> {
   await offlineDatabase.sessionState.delete('activeUserId');
 }
+
+/** Elimina por completo la base de datos local al cerrar sesión. */
+export async function deleteOfflineDatabase(): Promise<void> {
+  // disableAutoOpen:false permite que la instancia se reabra al volver a iniciar sesión.
+  await offlineDatabase.delete({ disableAutoOpen: false });
+}

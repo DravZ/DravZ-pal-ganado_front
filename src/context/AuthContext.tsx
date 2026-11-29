@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from 'react';
 import {
-  clearActiveProfile,
+  deleteOfflineDatabase,
   getActiveProfile,
   type CachedProfile,
 } from '../services/offlineDatabase';
@@ -251,11 +251,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const logout = useCallback(async () => {
-    await closeCurrentSession();
-    await clearActiveProfile();
-    setUser(null);
-    setHasServerSession(false);
-    setOfflineReady(false);
+    try {
+      await closeCurrentSession();
+    } catch {
+      // El cierre en el servidor es best-effort: sin conexión la sesión local también se cierra.
+    }
+    try {
+      await deleteOfflineDatabase();
+    } finally {
+      setUser(null);
+      setHasServerSession(false);
+      setOfflineReady(false);
+    }
   }, []);
 
   const updateUserDetails = useCallback((name: string, email: string) => {
