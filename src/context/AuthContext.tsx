@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from 'react';
 import {
-  clearActiveProfile,
+  deleteOfflineDatabase,
   getActiveProfile,
   type CachedProfile,
 } from '../services/offlineDatabase';
@@ -251,11 +251,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const logout = useCallback(async () => {
-    await closeCurrentSession();
-    await clearActiveProfile();
-    setUser(null);
-    setHasServerSession(false);
-    setOfflineReady(false);
+    try {
+      await closeCurrentSession();
+    } finally {
+      await deleteOfflineDatabase();
+      setUser(null);
+      setHasServerSession(false);
+      setOfflineReady(false);
+    }
   }, []);
 
   const updateUserDetails = useCallback((name: string, email: string) => {
