@@ -7,6 +7,7 @@ import {
 } from './offlineDatabase';
 import { apiFetch, apiUrl } from './apiClient';
 import { requestCsrfToken } from './authService';
+import { createUuid } from '../utils/uuid';
 
 export type HatoResource =
   | 'animals'
@@ -653,8 +654,8 @@ export async function queueHatoWrite(
     throw new Error('La organización es obligatoria para registrar el animal.');
   }
 
-  const localId = operation === 'CREATE' ? `local:${crypto.randomUUID()}` : recordId!;
-  const key = crypto.randomUUID();
+  const localId = operation === 'CREATE' ? `local:${createUuid()}` : recordId!;
+  const key = createUuid();
   const previous = operation === 'CREATE'
     ? undefined
     : await offlineDatabase.records.get([scope.userId, resource, localId]);

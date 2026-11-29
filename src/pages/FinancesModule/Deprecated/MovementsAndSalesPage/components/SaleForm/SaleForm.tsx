@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import styles from './SaleForm.module.css';
 import { Plus, X, Check, WifiOff } from 'lucide-react';
 import type { Sale, SaleLine, SyncQueueEntry } from '../../../../../../types/database.types';
+import { createUuid } from '../../../../../../utils/uuid';
 
 interface SaleLineUI {
   id: string;
@@ -40,7 +41,7 @@ export const SaleForm: React.FC = () => {
     setLines([
       ...lines,
       {
-        id: crypto.randomUUID(),
+        id: createUuid(),
         item_type: 'ANIMAL',
         item_id: 'a-1',
         quantity: 1,
@@ -73,7 +74,7 @@ export const SaleForm: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    const saleId = crypto.randomUUID();
+    const saleId = createUuid();
 
     const salePayload: Sale = {
       id: saleId,
@@ -88,7 +89,7 @@ export const SaleForm: React.FC = () => {
     };
 
     const saleLinesPayload: SaleLine[] = lines.map((l) => ({
-      id: crypto.randomUUID(),
+      id: createUuid(),
       sale_id: saleId,
       animal_id: l.item_type === 'ANIMAL' ? l.item_id : undefined,
       lot_id: l.item_type === 'LOT' ? l.item_id : undefined,
@@ -99,7 +100,7 @@ export const SaleForm: React.FC = () => {
     }));
 
     const syncEntry: SyncQueueEntry<{ sale: Sale; lines: SaleLine[] }> = {
-      id: crypto.randomUUID(),
+      id: createUuid(),
       entity_name: 'sales',
       entity_id: saleId,
       operation_type: 'CREATE',

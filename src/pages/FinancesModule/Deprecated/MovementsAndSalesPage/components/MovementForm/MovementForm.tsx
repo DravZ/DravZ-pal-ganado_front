@@ -7,6 +7,7 @@ import type {
   CreateMovementDTO,
   SyncQueueEntry
 } from '../../../../../../types/database.types';
+import { createUuid } from '../../../../../../utils/uuid';
 
 interface AnimalSelectionItem {
   animal: Animal & { identifier_tag: string };
@@ -117,7 +118,7 @@ export const MovementForm: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    const movementId = crypto.randomUUID();
+    const movementId = createUuid();
 
     const movementPayload: CreateMovementDTO = {
       farm_id: 'farm-1',
@@ -133,7 +134,7 @@ export const MovementForm: React.FC = () => {
     };
 
     const syncQueueEntry: SyncQueueEntry<CreateMovementDTO> = {
-      id: crypto.randomUUID(),
+      id: createUuid(),
       entity_name: 'movements',
       entity_id: movementId,
       operation_type: 'CREATE',
