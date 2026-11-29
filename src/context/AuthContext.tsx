@@ -253,8 +253,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = useCallback(async () => {
     try {
       await closeCurrentSession();
-    } finally {
+    } catch {
+      // El cierre en el servidor es best-effort: sin conexión la sesión local también se cierra.
+    }
+    try {
       await deleteOfflineDatabase();
+    } finally {
       setUser(null);
       setHasServerSession(false);
       setOfflineReady(false);
