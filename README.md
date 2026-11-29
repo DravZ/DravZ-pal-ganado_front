@@ -108,7 +108,16 @@ Abre `http://localhost:5173`. Para acceder desde el celular u otro dispositivo d
 npm run dev -- --host 0.0.0.0
 ```
 
-Luego visita `http://<IP-de-la-computadora>:5173`.
+Luego visita `http://<IP-de-la-computadora>:5173`. El backend debe arrancarse desde `back/` con el
+perfil `dev` para aceptar ese origen y enviar cookies que funcionen por HTTP en la red local:
+
+```powershell
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=dev"
+```
+
+Sin ese perfil, el navegador rechaza el login con `Invalid CORS request` (origen no permitido y
+cookies `Secure` que no se guardan en una IP HTTP). Solo afecta al desarrollo; producción mantiene
+CORS explícito y cookies `Secure; SameSite=None`.
 
 ### Producción local (build + preview)
 
@@ -199,7 +208,9 @@ escrituras se encolan con `queueHatoWrite`. Al recuperar conexión, la cola se s
 
 1. Conecta la computadora y el celular a la misma red Wi-Fi.
 2. Inicia Vite con `npm run dev -- --host 0.0.0.0` y abre en el celular
-   `http://<IP-de-la-computadora>:5173`.
+   `http://<IP-de-la-computadora>:5173`. Inicia también el backend desde `back/` con
+   `.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=dev"`; si no, el login dará
+   `Invalid CORS request`.
 3. Para instalarla desde el celular, usa un origen HTTPS (por ejemplo, un túnel HTTPS de
    desarrollo). Los navegadores no permiten instalar service workers desde una IP local servida
    por HTTP. `localhost` es la excepción, pero solo aplica en el dispositivo donde corre el servidor.
@@ -258,6 +269,7 @@ pa-la-vaca_front/
 | Síntoma | Causa probable | Solución |
 |---|---|---|
 | `401` en el desarrollo, pero funciona llamando directo a `:8080` | Cookie/CSRF regionada por el proxy de Vite | Verificar `CORS_ALLOWED_ORIGINS` en el backend y el header `X-XSRF-TOKEN`; comprobar la cookie `PALAVACA_SESSION` |
+| `Invalid CORS request` al entrar por la IP de la red | Backend arrancado sin el perfil `dev` | Arrancar el backend con `-Dspring-boot.run.profiles=dev` (acepta `http://*:5173` y cookies sin `Secure` para HTTP) |
 | "Sin fincas disponibles" al registrar un animal | `FarmScope` se carga de forma asíncrona, o no hay fincas | Esperar un momento o registrar una finca desde `/admin/fincas` |
 | Los cambios no se reflejan sin conexión | Registro pendiente en la cola | Revisar `/admin/sincronizacion` y la conexión con el backend |
 | El service worker no se instala en el celular | Origen HTTP que no es `localhost` | Servir por HTTPS (túnel de desarrollo) |
